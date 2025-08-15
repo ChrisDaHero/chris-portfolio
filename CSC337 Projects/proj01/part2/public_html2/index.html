@@ -1,0 +1,59 @@
+<!--
+Author: Chris Peña
+This html file is the index page for the styled topical website which is on the Doom Beastiary.
+This first webpage is on the Baron of Hell and will include a title section, navigation section and
+page content section. In the page content section I require an image, paragraph of text and table
+all which will be styled per a css file.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> DOOM Demon Beastiary</title>
+    <link rel="stylesheet"
+          type="text/css"
+          href="css/style.css">
+</head>
+<body>
+    <h1 id="coolHead" class="headers"> DOOM Beastiary - The Baron Of Hell </h1>
+    <h2 id="demonguide" class="beastfinder"> <a href="./index.html"> The Baron Of Hell </a> <span> &emsp; &emsp; </span>
+        <a href="./demon2.html"> The Cacodemon </a> </h2> <!-- &emsp is a pretty handy tool for creating whitespace -->
+
+    <p>
+       <img id="coolPic" class="BaronPic"
+            src="images2/Barons_demon.png"
+            alt="Barons in the middle of combat"
+            >
+        <span class="Lore"> The "Baron Of Hell" as the name implies is one of the most dangerous and
+            resilient demons one can find through their journey in hell. These red monstrosities are territorial
+            and will attack as soon as they spot you. The Baron will shoot out green balls of "Hell Energy" which
+            can and will deal massive amounts of damage. Just like any other demon they do have weaknesses as they are
+            prone to in-fighting if attacked by other demons and are quite sluggish so move fast and if you hear their
+            booming cry be ready for a fight....
+
+        </span>
+    </p>
+
+    <h2 id="StatsHeading"> "The Barons Attacks" </h2>
+
+
+    <table id="statsTable" class="TableData">
+        <tr>
+            <th> Attacks </th>
+            <th> Damage  </th>
+            <th> Advice  </th>
+        </tr>
+        <tr>
+            <td> Baron Strike </td>
+            <td> 10-80 Health Points </td>
+            <td> The Baron's Attack is relatively slow but, it hurts. Don't get close...</td>
+        </tr>
+
+        <tr>
+            <td> Hell Energy Ball </td>
+            <td> 8-64 Health Points </td>
+            <td> The Barons Signature Attack. It's fast so make sure to keep moving</td>
+        </tr>
+    </table>
+</body>
+</html>

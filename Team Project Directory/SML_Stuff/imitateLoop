@@ -1,0 +1,10 @@
+> fun loop i n =
+#	if i > n then ()
+#	else(
+#	print (Int.toString i ^ "\n");
+#	loop (i + 1) n
+#);
+
+>loop 3 2;
+
+>loop 5 9;

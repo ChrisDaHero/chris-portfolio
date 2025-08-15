@@ -1,0 +1,121 @@
+/* Author: Chris Peña
+This is the CSS style page for style B which makes sure the only scrollable
+content is in the right while the navigation and header are in the middle of the page.
+ */
+
+
+
+body{
+    background-color: lightblue;
+    overflow-y: hidden;
+}
+
+h1{
+    font-size: 50px;
+    margin-right: 10px;
+
+}
+
+#header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: royalblue;
+    color: yellow;
+    width: 30%; /* can have width be a percentage which is pretty neat! */
+    margin-left: 35%;
+    padding-bottom: 40px;
+    text-align: right;
+}
+
+
+#pricecoLogo{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    margin-left: 38%;
+    margin-top: 30px;
+}
+
+
+#navigation{
+    background-color: dodgerblue;
+    position: fixed;
+    height: 100%;
+    width: 30%;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin-left: 35%;
+    margin-top: 12%;
+}
+
+.navButton{
+    display: block;
+    font-size: 40px;
+    margin-top: 50px;
+    text-align: center;
+
+}
+
+
+
+
+
+.styleButton{
+    position: fixed;
+    text-align: center;
+    text-decoration: underline;
+    padding: 10px 20px;
+    color: white;
+    opacity: 0.7;
+    z-index: auto;
+    background-color: black;
+}
+
+
+
+#productsColA{
+    background-color: lightblue;
+    position: fixed;
+    text-align: center;
+    height: 100%;
+    width: 30%;
+    overflow-y: scroll;
+}
+
+
+#productsColB{
+    background-color: lightblue;
+    position: fixed;
+    text-align: center;
+    right: 0;
+    height: 100%;
+    width: 30%;
+    overflow-y: scroll;
+}
+
+.productImg {
+    width: 200px;
+    height: 200px;
+    text-align: center;
+}
+
+#styleA{
+    bottom: 0;
+}
+
+
+#styleB{
+    bottom: 0;
+    left: 100px;
+}
+
+#styleC{
+    bottom: 0;
+    left: 192px;
+}

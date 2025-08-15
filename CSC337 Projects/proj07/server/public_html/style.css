@@ -1,0 +1,60 @@
+/* Author: Chris Peña
+This is the CSS page which will stylize the website so we have clear indication
+of which textboxes are the input and which are output along with language selectors.
+ */
+h1{
+    text-align: center;
+    font-family: Bold, Helvetica, bold, monospace;
+    font-size: 100px;
+    left: 300px;
+}
+
+
+body{
+    background-color: darkorange;
+    margin: 0;
+
+}
+
+#container1{
+    border: black 1px solid;
+}
+
+#form1{
+    background-color: royalblue;
+    border-right: black 2px solid;
+    float: left;
+    padding-top: 50px;
+    text-align: center;
+    width: 700px;
+    height: 100vh;
+    margin-bottom: 200px;
+}
+
+#form2{
+    background-color: red;
+    float: right;
+    padding-top: 50px;
+    text-align: center;
+    width: 589px;
+    height: 100vh;
+    bottom: 300px;
+}
+
+
+.langselect{
+    font-size: 50px;
+    font-weight: bold;
+    height: 100px;
+    width: 300px;
+}
+
+.inputs{
+    text-align: start;
+    font-family: Bold, Helvetica, bold, monospace;
+    font-weight: bold;
+    font-size: 50px;
+    margin-top: 50px;
+    width: 300px;
+    height: 300px;
+}

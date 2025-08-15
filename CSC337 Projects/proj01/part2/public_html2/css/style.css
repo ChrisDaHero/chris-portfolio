@@ -1,0 +1,64 @@
+/* Author: Chris Peña
+This css file which will be used on the index.html file contains all the required stylization to
+make the page really pop. There are minimum 10 customized fonts, colors, borders etc. which will
+fit the beastiary vibe I want for my website.
+*/
+#coolHead {
+     font-family: OCR A Std, monospace;  /* Custom Item 1 */
+     margin: 0;
+     padding: 0;
+     color: black;                       /* Custom Item 2 */
+     background-color: rgb(217, 8, 0);   /* Custom Item 3 */
+     border: solid 30px;                 /* Custom Item 4 */
+     height: 100px;
+     text-align: center;
+     text-shadow: 1px 1px;               /* Custom Item 5 */
+     padding-top: 60px
+}
+
+.beastfinder{
+    font-family: Optima, sans-serif;    /* Custom Item 6 */
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: blue;                        /* custom Item 7 */
+    background-color: green;            /* custom Item 8 */
+    border: groove 30px;                /* custom Item 9 */
+}
+
+
+#coolPic{
+    border-radius: 20px;                /* creates the rounded edges */
+    display: block;
+    margin-left: auto;                  /* w3 resource auto on margin left and right is really useful */
+    margin-right: auto;
+    border: ridge;                      /* gave image the custom broder ridge */
+
+}
+.Lore{
+    font-family: Apple Chancery, cursive;
+    color: rgba(255, 197, 36, 1);
+    text-shadow: 2px 2px black;
+    font-size: 20px;
+    text-align: center
+}
+
+body {
+    background-color: brown;
+    text-align: center
+}
+
+#StatsHeading{
+    font-family: cursive
+}
+
+table, th, td{
+    border: dashed 2px;
+    color: white ;
+    width: 1000px;
+    height: 100px;
+    padding: 10px;
+    margin-left: auto;                     /* here too! */
+    margin-right: auto;
+    font-family: Comic Sans MS, Comic Sans, cursive
+}

@@ -1,0 +1,213 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.29"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "352Stuff",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "352Stuff::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-352Stuff-Debug-c409727c4f25afab2899.json",
+					"name" : "352Stuff",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "FactorialFun::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-FactorialFun-Debug-c6f92e03c014c682cb8e.json",
+					"name" : "FactorialFun",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "GetThatPrime::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-GetThatPrime-Debug-ce06a64af1199f5fcb6e.json",
+					"name" : "GetThatPrime",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "MATH::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-MATH-Debug-ffb525db0aa20b1230dc.json",
+					"name" : "MATH",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ReverseThatSum::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ReverseThatSum-Debug-51ff065439899ad94b37.json",
+					"name" : "ReverseThatSum",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "anagramTime::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-anagramTime-Debug-7e7e025a0d9864dca224.json",
+					"name" : "anagramTime",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "baconTime::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-baconTime-Debug-bf4d86b0ce1fd4b9713d.json",
+					"name" : "baconTime",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "changeThatBase::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-changeThatBase-Debug-e215977e4376241d7e6c.json",
+					"name" : "changeThatBase",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "commandGraph::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-commandGraph-Debug-844afdb5a336e361b362.json",
+					"name" : "commandGraph",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "countThem::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-countThem-Debug-6c6f652bc07dedf3fed2.json",
+					"name" : "countThem",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "countThemAgain::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-countThemAgain-Debug-7dfc75e5018b7a9d919b.json",
+					"name" : "countThemAgain",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "finalMakeTime::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-finalMakeTime-Debug-5b563c401034e17edb95.json",
+					"name" : "finalMakeTime",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "reachThat::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-reachThat-Debug-70c827488c27b332bc5e.json",
+					"name" : "reachThat",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "rotateThat::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-rotateThat-Debug-8b5eb2ef4184974540bc.json",
+					"name" : "rotateThat",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "secondAnagramTime::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-secondAnagramTime-Debug-a581a445d60ccf97d28b.json",
+					"name" : "secondAnagramTime",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "shortestPath::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-shortestPath-Debug-ace92edf336560365ecb.json",
+					"name" : "shortestPath",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stringMath::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stringMath-Debug-ff96a3d8cc70a0ff721f.json",
+					"name" : "stringMath",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sumThatLine::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sumThatLine-Debug-3de49e7290810904b962.json",
+					"name" : "sumThatLine",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/Users/chrispena/Documents/352Stuff/cmake-build-debug",
+		"source" : "/Users/chrispena/Documents/352Stuff"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}

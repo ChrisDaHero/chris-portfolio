@@ -1,0 +1,178 @@
+package controller_view;
+
+/**
+ * This app should contain all elements by the end of Sprint 2
+ * The starter code only shows the minimum 
+ */
+
+import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TableView;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import model.PlayList;
+import model.JukeBoxAccountCollection;
+import model.JukeboxAccount;
+import model.Song;
+import model.SongCollection;
+
+import java.util.Optional;
+
+public class JukeboxGUI extends Application {
+
+  public static void main(String[] args) {
+    launch(args);
+  }
+
+  LoginPane loginPane;
+  BorderPane everything;
+  JukeBoxTableView tableView = new JukeBoxTableView();
+  HBox mainConsole;
+  TableView<Song> coolTable;
+  private Button playButton;
+  
+  // the below is the cool list view stuff
+  private ListView<String> listView;
+  private BorderPane all;
+  private ObservableList<String> songQueue = FXCollections.observableArrayList();
+  private JukeBoxAccountCollection accountCollection;
+  private PlayList playlist;
+
+  
+  public JukeboxGUI()
+  {
+	  this.accountCollection = new JukeBoxAccountCollection();
+	  this.playlist = new PlayList();
+  }
+  
+  @Override
+  public void start(Stage primaryStage) throws Exception {
+	  disableTable(true);
+	  getSavedData();
+	  LayoutGUI();
+	  registerListeners();
+	 
+	  
+	  Scene scene = new Scene(everything, 1000, 600);
+	  primaryStage.setTitle("The Cashless Jukebox");
+	  primaryStage.setScene(scene);
+	  primaryStage.show();
+	  primaryStage.setOnCloseRequest((event) -> {
+		  Alert alert = new Alert(AlertType.CONFIRMATION);
+		  alert.setHeaderText("Click cancel to not save any changes");
+		  alert.setContentText("To save the current data, click OK");
+		  Optional<ButtonType> result = alert.showAndWait();
+		  if (result.get() == ButtonType.OK)
+		  {
+			  tableView.writeState();
+		  }
+		  Platform.exit();
+		  System.exit(0);
+	  });
+	  
+	  
+	
+  }
+
+  private void LayoutGUI() {
+    everything = new BorderPane();
+    loginPane = new LoginPane(this);
+    playButton = new Button("Play");
+    mainConsole = new HBox();
+    
+    
+    everything.setLeft(tableView);
+    everything.setBottom(loginPane);
+    
+    // listview stuff hooray
+    
+    VBox listConsole = new VBox();
+    listConsole.setAlignment(Pos.CENTER);
+    listConsole.setSpacing(10);
+    
+    Label listViewTitle = new Label("Song Queue");
+   
+    listView = new ListView<>();
+    
+    listView.setItems(songQueue);
+    
+    listConsole.getChildren().addAll(listViewTitle, listView);
+    
+    
+    everything.setRight(listConsole);
+    
+    everything.setCenter(playButton);
+    
+    
+      
+  }
+  
+  public void disableTable(boolean turnOn)
+  {
+	  if (turnOn == true)
+	  {
+		  tableView.setDisable(true);
+	  }
+	  
+	  else if (turnOn == false)
+	  {
+		  tableView.setDisable(false);
+	  }
+  }
+  
+  
+  private void registerListeners()
+  {
+	 coolTable = tableView.getTable();
+	 playButton.setOnAction((event) -> {
+		 Song coolSong = (Song) coolTable.getSelectionModel().getSelectedItem();
+		 if (coolSong != null)
+		 {
+			 JukeboxAccount account = accountCollection.getAccount(loginPane.currentUser()); // checks if for real
+			 if (account != null && Integer.parseInt(account.returnSongsAmount()) < 3)
+			 {
+				 songQueue.add(coolSong.getTitle() + " - " + coolSong.getArtist());
+				 account.addSong();
+				 
+				 playlist.queueUpNextSong(coolSong.getTitle().replaceAll(" ", "") + ".mp3"); 
+			 }
+		 }
+		 
+	 });
+  }
+  
+  
+  private void getSavedData() throws Exception {
+	  Alert alert = new Alert(AlertType.CONFIRMATION);
+	  alert.setHeaderText("Read Saved Data?");
+	  alert.setContentText("Press cancel white system testing");
+	  Optional<ButtonType> result = alert.showAndWait();
+	  if (result.get() == ButtonType.OK)
+	  {
+		  try {
+				tableView.readState();
+			} catch (ClassNotFoundException e) {
+
+			}
+		} else {
+	  }
+  }
+  
+  
+  
+ 
+  
+  
+}

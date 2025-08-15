@@ -1,0 +1,101 @@
+<!--
+Author: Chris Peña
+This html file covers all the necessary html code to create the bones
+for the spreadsheet assignment.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Spreadsheet</title>
+  <link rel="stylesheet"
+        type="text/css"
+        href="css/style.css">
+</head>
+<body>
+<h1 class="tablefun"> Custom 3x3 Spreadsheet!!!!</h1>
+
+<table class="tablefun" id="columnID">  <!--columnID is table which will be above spreadsheet --->
+  <tr>
+    <td> A </td>
+    <td> B </td>
+    <td> C </td>
+  </tr>
+</table>
+
+<table class="tablefun" id="Datatable"> <!-- Datatable will be the actual data -->
+  <tr class="innerCells">
+    <td class="innerCells" onclick="updateSelectedCell(1, 1)">?</td>
+    <td class="innerCells" onclick="updateSelectedCell(1, 2)">?</td>
+    <td class="innerCells" onclick="updateSelectedCell(1, 3)">?</td>
+  </tr>
+  <tr class="innerCells">
+    <td class="innerCells"  onclick="updateSelectedCell(2, 1)">?</td>
+    <td class="innerCells"  onclick="updateSelectedCell(2, 2)">?</td>
+    <td class="innerCells"  onclick="updateSelectedCell(2, 3)">?</td>
+  </tr>
+  <tr class="innerCells">
+    <td class="innerCells"  onclick="updateSelectedCell(3, 1)">?</td>
+    <td class="innerCells"  onclick="updateSelectedCell(3, 2)">?</td>
+    <td class="innerCells"  onclick="updateSelectedCell(3, 3)">?</td>
+  </tr>
+</table>
+
+<table class="tablefun" id="rowID"> <!-- this is the numbers which will be right next to the actual table -->
+  <tr>
+    <td>
+      1
+    </td>
+  </tr>
+  <tr>
+    <td>
+      2
+    </td>
+  </tr>
+  <tr>
+    <td>
+      3
+    </td>
+  </tr>
+</table>
+
+<table class="tablefun" id="colSums"> <!-- table detailing the sums of each column in spreadsheet -->
+  <tr class="columnSums">
+    <th>Col Sums: </th>
+    <td class="columnnodes"> ? </td>
+    <td class="columnnodes"> ? </td>
+    <td class="columnnodes"> ? </td>
+  </tr>
+</table>
+
+<table class="tablefun" id="rowSums"> <!-- table detailing the sums of each row in the spreadsheet -->
+  <tr>
+     <th> Row Sums: </th>
+  </tr>
+  <tr>
+     <td> ? </td>
+  </tr>
+  <tr>
+    <td> ? </td>
+  </tr>
+  <tr>
+    <td> ? </td>
+  </tr>
+</table>
+
+<span class="tablefun" id="overallLabel"> Overall Sum: </span>        <!--- These spans will show the overall sum --->
+<span class="tablefun" id="totalSum"> ??? </span>
+<div>
+</div>
+<span class="tablefun" id="selectedCellLabel"> Selected Cell: </span>
+<span class="tablefun" id="selectedCell"> ??? </span>
+
+<form class="coolform">
+  <label for="inputNum"></label><input type="text" id="inputNum">
+  <button type="button" id="saveButton"> Save </button>
+</form>
+
+<script src="JavaScript/spreadSheet.js"></script>
+
+</body>
+</html>

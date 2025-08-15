@@ -1,0 +1,214 @@
+<!---
+Author: Chris Peña
+This project is a one-page website which implements two encryption algorithms and
+requires combined use of HTML,CSS,Javascript and DOM manipulation to make an optimal
+event-driven program.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to the Jumble</title>
+    <link rel="stylesheet"
+          type="text/css"
+          href="css/style.css">
+</head>
+<body>
+<form>
+    <h1 class="Headers" id="websiteTitle"> Welcome to the Jumble </h1>
+    <label for="inputWord"></label><input type="text" id="inputWord">
+
+    <br>
+    <div class="sliderstuff">
+        <label for="myRange"></label>
+        <input type="range" min="0" max="26" value="0" class="slider" id="myRange">
+        <p>Current Shift Amount: <span id="sliderVal"></span></p>
+    </div>
+
+    <br>
+    <button type="button" id="updateButton"> Update Square</button>
+    <table id="coolTable">
+        <tr>
+            <th>A</th>
+            <th>B</th>
+            <th>C</th>
+            <th>D</th>
+            <th>E</th>
+        </tr>
+        <tr>
+            <th>F</th>
+            <th>G</th>
+            <th>H</th>
+            <th>I</th>
+            <th>J</th>
+        </tr>
+        <tr>
+            <th>K</th>
+            <th>L</th>
+            <th>M</th>
+            <th>N</th>
+            <th>O</th>
+        </tr>
+        <tr>
+            <th>P</th>
+            <th>Q</th>
+            <th>R</th>
+            <th>S</th>
+            <th>T</th>
+        </tr>
+        <tr>
+            <th>U</th>
+            <th>V</th>
+            <th>W</th>
+            <th>X</th>
+            <th>Y</th>
+        </tr>
+    </table>
+</form>
+<div class="text" id="nestedText">
+    <div class="text" id="caesarEncryption"> Anything Goes here</div>
+    <div class="text" id="squareEncryption"> Anything Goes here</div>
+</div>
+
+<script>
+    // In script section first initialize my constants
+    const myInput = document.getElementById("inputWord")
+    const updateButton = document.getElementById("updateButton")
+    const ceaserDisplay = document.getElementById("caesarEncryption")
+    const squareDisplay = document.getElementById("squareEncryption")
+    const table = document.getElementById("coolTable")
+
+    function shuffleTable(table) {
+        /**
+         * Shuffle table uses the DOM to get the element for the table and when called will shuffle
+         * the table around so that each letter is used once but moved to different places in the table.
+         * To accomplish this a nested for loop goes from cell to cell and checks if random letter has been
+         * used and if not will be added to that cell and then appended to a list. This leads to a new
+         * table with different letters all at different locations.
+         */
+        let amount = 25          // standard amount since there 25 letters used A-Y
+        let lettersUsed = [];
+        let choices = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R",
+            "S", "T", "U", "V", "W", "X", "Y"]
+        for (let i = 0; i < table.rows.length; i++) {
+            const row = table.rows[i];
+
+            for (let j = 0; j < row.cells.length; j++) {
+                let cell = row.cells[j];
+                let currVal = Math.floor(Math.random() * amount);
+
+
+                while (lettersUsed.includes(choices[currVal])) {    // uses .includes to check if the letter is in the choices list
+                    currVal = Math.floor(Math.random() * amount);  // keeps doing currVal until a valid letter is found
+                }
+                cell.innerText = choices[currVal];                 // the cell becomes the letter
+                lettersUsed.push(choices[currVal]);                // the letter is pushed to lettersUsed
+            }
+        }
+    }
+
+
+    function CaeserShuffle(word, shiftAmount) {
+        /**
+         * CaeserShuffle takes a string "word" and int "shiftAmount" and will shift the letters
+         * in word a "shiftAmount" amount of times.
+         */
+        let encryptedWord = "";
+        let currString = word.toUpperCase();                 // make uppercase to standardize the letters
+
+        for (let i = 0; i < currString.length; i++) {         // go letter by letter in the string
+            let char = currString[i];
+            let code = currString.charCodeAt(i);              // charCodeAt is ASCII value of capital letter (from 65-90)
+
+            if (char >= 'A' && char <= "Z") {                 // shifts letter code by adding to the charCode
+                let newCode = code + parseInt(shiftAmount);
+
+                if (newCode > "Z".charCodeAt(0)) {            // accounts for wrapping around the alphabet by subtracting a huge charCode by 26
+                    newCode -= 26;
+                }
+                encryptedWord += String.fromCharCode(newCode);
+                // String.fromCharCode basically just returns the string version of the character at that code i.e 65 = "A" 66 = "B" etc.
+            } else {
+                encryptedWord += char;                        // add letter to string
+            }
+        }
+        ceaserDisplay.textContent = encryptedWord;    // sets display of word in our website
+    }
+
+    function squareShuffle(word, table) {
+        /**
+         * squareShuffle takes a string "word" and DOM object table and will create a new string
+         * depending on how the table is set up. For example if the table was shuffled the new letter
+         * that was where "A" was now must encrypt the word with that letter. This will be done with each
+         * letter until a new encrypted word is created.
+         */
+        let encryptedWord = "";
+        let currString = word.toUpperCase();
+
+        for (let i = 0; i < currString.length; i++) {     // loop through every character in the string
+            let char = currString[i];                     // let four variables be the current char, code and two helpers
+            let code = currString.charCodeAt(i);
+            let helper1 = code - 60;
+            let helper2;
+
+            if (code >= 65 && code <= 90) {               // checks to make sure only letters are checked against the table
+                // checks each letter if its code fits a certain value which means it will come from a certain row
+                if (helper1 < 10) {
+                    helper2 = code - 65;                  // if in this row subtracting it by this value will give you a val from 0-4
+                    encryptedWord += table.rows[0].cells[helper2].textContent;  // which is then used to set each letter in the table
+                } else if (code >= 10 && helper1 < 15) {
+                    helper2 = code - 70;
+                    encryptedWord += table.rows[1].cells[helper2].textContent;
+                } else if (helper1 >= 15 && helper1 < 20) {
+                    helper2 = code - 75;
+                    encryptedWord += table.rows[2].cells[helper2].textContent;
+                } else if (helper1 >= 20 && helper1 < 25) {
+                    helper2 = code - 80;
+                    encryptedWord += table.rows[3].cells[helper2].textContent;
+                } else if (helper1 >= 25 && helper1 < 30) {
+                    helper2 = code - 85;
+                    encryptedWord += table.rows[4].cells[helper2].textContent;
+                } else if (helper1 === 30) {
+                    encryptedWord += "Z";
+                }
+            } else {
+                encryptedWord += char;                 // otherwise just add it to the word without modification
+            }
+
+        }
+        squareDisplay.textContent = encryptedWord;     // sets display of word in our website
+    }
+
+    const slider = document.getElementById("myRange");      // creates slider and output constants
+    const output = document.getElementById("sliderVal");
+    output.innerHTML = slider.value;
+
+    slider.oninput = () => {
+        /**
+         * On input set value and call function
+         */
+        output.innerHTML = slider.value
+        CaeserShuffle(myInput.value, slider.value)
+    }
+
+    myInput.oninput = () => {
+        /**
+         * On input change the text in both displays
+         */
+        CaeserShuffle(myInput.value, slider.value)
+        squareShuffle(myInput.value, table)
+    };
+
+
+    updateButton.onclick = () => {
+        /**
+         * On click shuffle the table and update the square encryption
+         */
+        shuffleTable(table);
+        squareShuffle(myInput.value, table)
+    }
+</script>
+
+</body>
+</html>

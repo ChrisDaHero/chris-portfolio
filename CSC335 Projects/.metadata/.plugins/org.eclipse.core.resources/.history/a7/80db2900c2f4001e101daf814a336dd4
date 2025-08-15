@@ -1,0 +1,118 @@
+package controller_view;
+
+import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+public class BlackJackGUI extends Application {
+	
+	public static void main(String[] args)
+	{
+		launch(args);
+	}
+	
+	BorderPane coolPane;
+	Label NameLabel;
+	String currentGamblingAddict;
+
+	@Override
+	public void start(Stage primaryStage) throws Exception 
+	{
+		collectInfo();
+		layoutGUI();
+		Scene scene = new Scene(coolPane, 1000, 600);
+		primaryStage.setTitle("BlackJack");
+		primaryStage.setScene(scene);
+		primaryStage.show();
+		
+	}
+	
+	
+	public void registerListeners()
+	{
+		
+	}
+	
+	public void collectInfo()
+	{
+		
+		Alert nameAlert = new Alert(AlertType.CONFIRMATION);
+		nameAlert.setHeaderText("Time to play some BlackJack.....");
+		
+		GridPane alertPane = new GridPane();
+		alertPane.setHgap(20);
+		alertPane.setVgap(20);
+		
+		
+		TextField nameField = new TextField();
+		alertPane.add(new Label("What's your name gambler????"), 0, 0);
+		alertPane.add(nameField, 1, 0);
+		
+		nameAlert.getDialogPane().setContent(alertPane);
+		
+		nameAlert.getButtonTypes().clear();
+		nameAlert.getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+		
+		nameAlert.showAndWait().ifPresent(buttonType -> {
+			if (buttonType == ButtonType.OK)
+			{
+				currentGamblingAddict = nameField.getText();
+				
+			}
+			else
+			{
+				Platform.exit();
+			}
+			
+			
+		});
+	}
+	
+	
+	public void layoutGUI()
+	{
+		coolPane = new BorderPane();
+		HBox topStuff = new HBox();
+		topStuff.setAlignment(Pos.CENTER);
+		NameLabel.setText(currentGamblingAddict); 
+		topStuff.getChildren().add(NameLabel);
+		coolPane.setTop(topStuff);
+		
+		
+		
+		
+	}
+	
+	
+	
+
+}

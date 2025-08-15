@@ -1,0 +1,163 @@
+package controller_view;
+
+import java.util.ArrayList;
+
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import model.PlayList;
+import model.SongCollection;
+import javafx.scene.control.PasswordField;
+import model.JukeBoxAccountCollection;
+import model.JukeboxAccount;
+
+public class LoginPane extends BorderPane {
+
+	private Label namePrompt = new Label("Account Name");
+	private Label pwPrompt = new Label("Password");
+
+	private TextField accountName = new TextField("");
+	private PasswordField password = new PasswordField();
+
+	private Button login = new Button("Log In");
+	public Label currentPrompt = new Label("Log In First");
+	private Button logout = new Button("Log Out");
+	private Button newAccount = new Button("Create new account");
+
+	private SongCollection songCollection;
+	private PlayList playList;
+	private JukeBoxAccountCollection accountCollection;
+	private JukeboxGUI jukeGUI;
+
+	public LoginPane(JukeboxGUI jukeGUI) {
+		// Section 1 is just setting up the final GUI
+		this.accountCollection = new JukeBoxAccountCollection();
+		this.songCollection = new SongCollection();
+		this.playList = new PlayList(jukeGUI);
+		this.jukeGUI = jukeGUI;
+
+		layoutGUI();
+		registerListeners();
+
+	}
+
+	public void layoutGUI() {
+		HBox hbox1 = new HBox(10);
+		HBox hbox2 = new HBox(10);
+		VBox vbox = new VBox(20);
+
+		hbox1.setAlignment(Pos.CENTER);
+		hbox1.getChildren().addAll(namePrompt, accountName, login);
+		hbox1.setSpacing(10);
+
+		hbox2.setAlignment(Pos.CENTER);
+		hbox2.getChildren().addAll(pwPrompt, password, logout);
+		hbox2.setSpacing(10);
+
+		vbox.setAlignment(Pos.CENTER);
+		vbox.getChildren().addAll(currentPrompt, hbox1, hbox2, newAccount);
+		vbox.setPadding(new Insets(20));
+
+		BorderPane.setAlignment(vbox, Pos.CENTER);
+
+		this.setCenter(vbox);
+
+	}
+
+	// Register handlers for elements
+	public void registerListeners() {
+
+		// Log In Handling
+		login.setOnAction(event -> { // on login
+			login();
+		});
+
+		// Logout Handling
+		logout.setOnAction(event -> { // simple logout just reset everything
+			logout();
+		});
+
+		newAccount.setOnAction(event -> {
+			createAccount();
+		});
+	}
+
+	private void login() {
+		JukeboxAccount account = accountCollection.getAccount(accountName.getText()); // checks if for real
+		// and creates account
+// side note: once I slow down and read it back the whole collection account
+// thing isnt really needed probably????
+// I might delete it later but is useful cause it returns the account
+
+		if (account != null) {
+			if (account.isTrue(accountName.getText(), password.getText())) // if account exists
+			{
+				currentPrompt.setText(account.getSongsPlayed() + " selected " + timerHelper(jukeGUI.timer)); // set amount of songs
+			}
+
+			else {
+				currentPrompt.setText("Invalid Credentials"); // otherwise prompt yells at you
+				Alert alert = new Alert(AlertType.INFORMATION);
+				alert.setHeaderText("Invalid Credentials");
+				alert.showAndWait();
+			}
+
+		} else {
+			currentPrompt.setText("Invalid Credentials"); // otherwise prompt yells at you
+			Alert alert = new Alert(AlertType.INFORMATION);
+			alert.setHeaderText("Invalid Credentials");
+			alert.showAndWait();
+		}
+		accountName.setText("");
+		password.setText("");
+		jukeGUI.login(account);
+	}
+
+	private JukeboxAccount logout() {
+		accountName.setText("");
+		password.setText("");
+		currentPrompt.setText("Log in first");
+		return null;
+	}
+
+	public String currentUser() {
+		return accountName.getText();
+	}
+
+	private void createAccount() {
+		
+		JukeboxAccount account = accountCollection.getAccount(accountName.getText());
+		if (account != null) {
+			Alert alert = new Alert(AlertType.INFORMATION);
+			alert.setHeaderText("Username already taken!");
+			alert.showAndWait();
+		} else {
+			JukeboxAccount coolaccount = new JukeboxAccount(accountName.getText(), password.getText());
+			accountCollection.addAccount(coolaccount);
+			Alert alert = new Alert(AlertType.INFORMATION);
+			alert.setHeaderText("Account Created Succesfully");
+			alert.showAndWait();
+			accountName.clear();
+			password.clear();
+			currentPrompt.setText(account.getSongsPlayed() + " selected " + timerHelper(jukeGUI.timer)); // set amount of songs
+			jukeGUI.login(coolaccount);
+			
+		}
+		
+	}
+	
+	private String timerHelper(int seconds) {
+		int hours = seconds / 3600;
+		int minutes = (seconds % 3600) / 60;
+		int remainingSeconds = seconds % 60;
+
+		return String.format("%02d:%02d:%02d", hours, minutes, remainingSeconds);
+	}
+}

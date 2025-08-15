@@ -1,0 +1,77 @@
+<!---
+Author: Chris Peña
+This projects is a one page website with a registration form which will post the
+required info onto a server. This form will be stylized with CSS to make it seem close to
+what a real website would want!
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> OFFICIAL TUCSON DOOM FAN CLUB REGISTRATION</title>
+    <link rel="stylesheet"
+          type="text/css"
+          href="css/style.css">
+</head>
+<body>
+    <h1 class="radicalHeader"> OFFICIAL TUCSON DOOM FAN CLUB REGISTRATION</h1>
+    <img id="Doom2016" class="DoomPics"
+         src="img/doom2016.jpg"
+         alt="DOOOOOOOOM"
+         >
+    <span class="signUP"> Join the local DOOM community by signing up below! We only require name,
+    email, password, newsletter sign up and your satisfaction with the DOOM community at large! The rest of the
+    options are for fun, you don't HAVE to do it. (You should)</span>
+    <form action="http://147.182.209.240/sp" method="post">
+        <label for="firstName"> First Name: </label>
+        <input type="text" id="firstName" name="firstName -> " pattern="[A-Z][a-z]*" required>
+    <br><br>
+        <label for="lastName"> Last Name:</label>
+        <input type="text" id="lastName" name="lastName -> " pattern="[A-Z][a-z]*" required>
+    <br><br>
+        <label for="email"> Email: </label>
+        <input type="email" id="email" name="email -> " required>
+    <br><br>
+        <label for="recovery"> Recovery Email: </label>
+        <input type="email" id="recovery" name="recovery-email -> ">
+    <br><br>
+        <label for="password"> Password: </label>
+        <input type="password" id="password" name="password -> " minlength="8" required>
+    <br><br>
+         <label for="pnumber"> Phone Number: </label>
+         <input type="tel" id="pnumber" name="phone-number -> " pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}">
+    <br><br>
+         <label for="weight"> Weight: </label>
+         <input type="number" id="weight" name="weight -> ">
+    <br><br>
+         <label for="bio"> Bio: </label>
+         <textarea rows="3" cols="50" id="bio" name="bio -> "></textarea>
+    <br><br>
+         <label for="birthday"> Birthday: </label>
+         <input type="date" id="birthday" name="birthday -> ">
+    <br><br>
+         <p> Wanna Join the newsletter???? </p>
+         <input type="radio" id="newsletterYes" name="newsletter -> " value="Yes" required>
+         <label for="newsletterYes"> Of Course I do !!!!! </label>
+         <br>
+         <input type="radio" id="newsletterNo" name="newsletter -> " value="NO">
+         <label for="newsletterYes"> Nah I'm Good.... </label>
+    <br><br>
+         <label for="slider"> How Satisfied are you with the website??? </label>
+         <input type="range" id="slider" name="satisfaction -> " min="1" max="10">
+    <br><br>
+         <button type="submit"> SIGN ME UP!!!</button>
+    <br><br>
+    </form>
+
+
+
+    <h2 class="endHeader" id="ending"> Thank you for visiting the site and remember.....</h2>
+    <h1 class="endHeader" id="ending2"> DOOM IS ETERNAL </h1>
+    <img id="DoomDaisy" class="DoomPics"
+         src="img/slayerdaisy.jpg"
+         alt="CutePic"
+         >
+</body>
+</html>

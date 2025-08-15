@@ -1,0 +1,70 @@
+/* Author: Chris Peña
+This css file will be used on the demon2.html file and will modify the required items in completely
+different ways from the other CSS page but still use at minimum 10 colors, borders, fonts, etc. This
+css file still stylizes the file but with different sizes, colors, borders etc. from the first css page.
+*/
+#coolHead {
+     font-family: Luminari, fantasy;     /* Custom Item 1 */
+     margin: 0;
+     padding: 0;
+     color: orange;                      /* Custom Item 2 */
+     background-color: purple;           /* Custom Item 3 */
+     border: solid 10px;                 /* Custom Item 4 */
+     height: 50px;
+     text-align: center;
+     text-decoration-line: underline;    /* Custom Item 5 */
+     text-decoration-color: orange;      /* Custom Item 6 */
+     padding-top: 30px
+}
+
+.beastfinder{
+    font-family: Avantgarde, TeX Gyre Adventor, URW Gothic L, sans-serif;    /* Custom Item 6 */
+    margin: 200;
+    padding: 200;
+    height: 100px;
+    text-align: center;
+    color: grey;                        /* custom Item 7 */
+    background-color: rgb(0, 0, 255);   /* custom Item 8 */
+    border: double 30px;                /* custom Item 9 */
+    border-color: silver;
+}
+
+
+#coolPic{
+    border-radius: 100px;                /* creates the rounded edges */
+    display: block;
+    margin-left: auto;                  /* w3 resource auto on margin left and right is really useful */
+    margin-right: auto;
+    border: 10px dotted;                /* gave image the custom broder ridge */
+    border-color: pink;
+    width: 500px;
+    height: 500px;
+}
+.Lore{
+    font-family: Snell Roundhand, cursive;
+    color: orange;
+    text-shadow: 2px 2px grey;
+    font-size: 30px;
+    text-align: center
+}
+
+body {
+    background-color: green ;
+    text-align: center
+}
+
+#StatsHeading{
+    font-family: cursive
+    color: white;
+}
+
+table, th, td{
+    border: ridge 10px;
+    color: white ;
+    width: 500px;
+    height: 200px;
+    padding: 30px;
+    margin-left: auto;                 /* here too! */
+    margin-right: auto;
+
+}

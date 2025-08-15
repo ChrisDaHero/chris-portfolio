@@ -1,0 +1,138 @@
+package views_controllers;
+
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.TextAlignment;
+import model.OurObserver;
+import model.TicTacToeGame;
+
+
+
+public class DrawingView extends BorderPane implements OurObserver {
+	private TicTacToeGame theGame;
+	private GraphicsContext gc;
+	private Canvas canvas;
+	private Image xView;
+	private Image oView; 
+	private Label coolLabel = new Label("       Click a square and make that move!!!");
+    
+    
+
+	public DrawingView(TicTacToeGame theModel) {
+
+		theGame = theModel;
+		initializePanel();
+		theGame.addObserver(this);
+	}
+
+	private void initializePanel() {
+		Canvas canvas = new Canvas(200, 150);
+		gc = canvas.getGraphicsContext2D();
+		
+		ImageView xView = new ImageView(new Image("file:x.png"));
+		ImageView yView = new ImageView(new Image("file:o.png"));
+		
+		coolLabel.setTextAlignment(TextAlignment.CENTER);
+		
+		VBox vbox = new VBox();
+		vbox.getChildren().addAll(canvas, coolLabel);
+		vbox.setSpacing(10);
+		
+		setCenter(vbox);
+		
+		canvas.setOnMouseClicked(e -> handleMousePress(e));
+		
+		
+		
+		
+	}
+	
+	private void handleMousePress(MouseEvent event) {
+        if (theGame.stillRunning()) {
+            double mouseX = event.getSceneX();
+            double mouseY = event.getSceneY();
+
+            int row = (int) (mouseY / 100); // Assuming each row is 100 pixels
+            int col = (int) (mouseX / 100); // Assuming each column is 100 pixels
+
+            if (theGame.available(row, col)) {
+                theGame.humanMove(row, col, false); // Make a human move
+            }
+        }
+    }
+	
+	
+	private void drawOn()
+	{
+		gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
+	    gc.setStroke(Color.BLACK);
+	    gc.setLineWidth(2);
+
+	    for (int i = 1; i < 3; i++) {
+	        double xPos = i * 100;
+	        double yPos = i * 100;
+
+	        // Draw horizontal lines
+	        gc.strokeLine(0, yPos, canvas.getWidth(), yPos);
+
+	        // Draw vertical lines
+	        gc.strokeLine(xPos, 0, xPos, canvas.getHeight());
+	    }
+
+	    // Draw X and O symbols based on the board state
+	    char[][] board = theGame.getTicTacToeBoard();
+	    for (int row = 0; row < board.length; row++) {
+	        for (int col = 0; col < board[row].length; col++) {
+	            double xPos = col * 100 + 25; // Adjust for centering
+	            double yPos = row * 100 + 25; // Adjust for centering
+
+	            if (board[row][col] == 'X') {
+	                gc.drawImage(xView, xPos - 25, yPos - 25, 50, 50);
+	            } else if (board[row][col] == 'O') {
+	                gc.drawImage(oView, xPos - 25, yPos - 25, 50, 50);
+	            }
+	        }
+	    }
+		
+	}
+	
+	@Override
+	public void update(Object theObserved) {
+		drawOn();
+		
+		if (!theGame.stillRunning())
+		{
+			if (theGame.didWin('X'))
+			{
+				coolLabel.setText("X wins!");
+			}
+			
+			else if (theGame.didWin('O'))
+			{
+				coolLabel.setText("O wins!");
+			}
+			
+			else
+			{
+				coolLabel.setText("It's a tie!");
+			}
+		
+		}
+		
+		
+		
+		
+		
+	}
+}
+		
+   
+    
+  

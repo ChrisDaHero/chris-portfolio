@@ -1,0 +1,146 @@
+/* Author: Chris Peña
+This is the css page with all the required style modifications to the main page
+for proj2 index.html to make that form sheet really pop.
+*/
+
+.radicalHeader{                               /* Is responsible for the header at the start*/
+    font-family: OCR A Std, monospace;
+    text-align: center;
+    text-shadow: 2px 2px orange;
+    background-color: red;
+    position: sticky;
+    top: 0;
+}
+
+#Doom2016{                                    /* resizes and styles first photo */
+    border-radius: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border: groove;
+    width: 1000px;
+
+}
+
+form{
+    background-color: brown;                 /* just makes sure to make background one color */
+}
+
+body{                                        /* standardized styling for body content */
+    background-color: black;
+    text-align: center;
+    font-family: Times New Roman;
+    font-weight: bold;
+}
+
+.endHeader{                                  /* styling for all "end" content */
+    padding: 0;
+    margin: 0;
+    text-color: orange;
+    background-color: brown;
+    text-align: center;
+    border: groove 10px;
+    border-color: black;
+    font-family: OCR A Std, monospace;
+}
+
+#ending2{                                    /* styling for ending message */
+    letter-spacing: 10px;
+    font-size: 50px;
+    text-shadow: 2px 2px orange;
+}
+
+#DoomDaisy{                                 /* styling for final picture */
+    border-radius: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border: groove;
+    height: 500px;
+}
+
+                                            /* all below this comment stylizes individual content of form */
+input[type=text]{
+    border: 2px solid red;
+    color: rgb(208, 0, 0);
+    text-align: center;
+
+}
+
+label[for="email"]{
+    margin-left: 35px;
+}
+
+input[id="email"]{
+    border: 2px solid red;
+    color: rgb(208, 0, 0);
+}
+
+label[for="recovery"]{
+    margin-left: 45px;
+}
+
+input[id="recovery"]{
+    border: 2px solid red;
+    color: rgb(208, 0, 0);
+    margin-right: 80px;
+}
+
+
+label[for="password"]{
+    margin-left: 0px;
+
+
+}
+
+
+input[id="password"]{
+    border: 2px solid red;
+    color: rgb(208, 0, 0);
+    margin-left: 8px;
+
+}
+
+
+label[for="pnumber"]{
+    margin-right: 0px;
+
+}
+
+
+input[id="pnumber"]{
+    border: 2px solid red;
+    color: rgb(208, 0, 0);
+    margin-right: 30px;
+}
+
+
+input[id="weight"]{
+    border: 2px solid red;
+    color: rgb(208, 0, 0);
+}
+
+label[for="weight"]{
+    margin-left: 25px;
+
+}
+
+#bio{
+    border: 2px solid red;
+    color: rgb(208, 0, 0);
+}
+
+
+input[type=date]{
+    border: 2px solid red;
+    color: rgb(208, 0, 0);
+}
+
+input[type=radio]{
+    text-align: center;
+}
+
+button{
+    color: rgb(208, 0, 0)
+}
+

@@ -1,0 +1,109 @@
+/* Author: Chris Peña
+This is the CSS style page that fits the required format of Style A of the project
+as it makes sure only the main content scrolls and the header and navigation bar are in
+their required positions and do not scroll.
+ */
+
+
+body{
+    background-color: lightblue;
+}
+
+h1{
+    font-size: 50px;
+    margin-right: 10px;
+
+}
+
+
+#header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: royalblue;
+    color: yellow;
+    width: 100%;                       /* can have width be a 100 to cover all space */
+    text-align: right;
+}
+
+
+#pricecoLogo{
+    background-color: blue;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 145px;
+    height: 145px;
+    margin: 0;
+    padding: 0;
+}
+
+#navigation{
+    background-color: dodgerblue;
+    position: fixed;
+    left: 0;
+    margin-top: 13px;
+    height: 100%;
+    width: 300px;
+}
+
+.navButton{
+    display: block;
+    max-width: 300px;
+    font-size: 20px;
+    margin-top: 50px;
+    text-align: center;
+    margin-left: 50px;
+}
+
+
+.productGroup{
+
+    margin-top: 130px;
+    text-align: right;
+}
+
+.productImg{
+    width: 200px;
+    height: 200px;
+    margin-top: 20px;
+    margin-right: 450px;
+
+}
+
+
+.productDesc{
+    text-align: center;
+    font-size: 20px;
+    padding-left: 300px;
+    word-wrap: break-word;
+}
+
+
+.styleButton{
+    position: fixed;
+    text-align: center;
+    text-decoration: underline;
+    padding: 10px 20px;
+    color: white;
+    opacity: 0.7;
+    z-index: auto;
+    background-color: black;
+}
+
+
+#styleA{
+    bottom: 0;
+}
+
+
+#styleB{
+    bottom: 0;
+    left: 100px;
+}
+
+#styleC{
+    bottom: 0;
+    left: 192px;
+}

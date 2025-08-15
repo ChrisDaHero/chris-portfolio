@@ -1,0 +1,24 @@
+
+int is_even(int n) {
+    return n;
+}
+
+int main() {
+    int i, sum;
+
+    i   = 0;
+    sum = 0;
+
+    while ( !(is_even(i) && i < 10) ) {
+        sum = sum + i;
+        i   = i + 1;
+    }
+
+    if (i >= 10 || !is_even(i)) {
+        sum = sum * 2;
+    }
+
+    return sum;
+}
+
+

@@ -1,0 +1,111 @@
+package controller_view;
+
+import java.io.FileInputStream;
+import java.io.ObjectInputStream;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.text.Font;
+import model.Song;
+
+
+public class JukeBoxTableView extends BorderPane {
+	// will set up table to observable list of songs in TableView
+	private static TableView<Song> table;
+	private static ObservableList<Song> songs = FXCollections.observableArrayList();
+
+	@SuppressWarnings("unchecked")
+	public JukeBoxTableView() {
+		final Label label = new Label("Jukebox");
+		label.setFont(new Font("Arial", 20));
+		this.setTop(label);
+
+		// Create a new TableView of BankAccouns
+		table = new TableView<Song>();
+		
+		
+		// Create columns
+		TableColumn<Song, String> title = new TableColumn<>("Name");
+		TableColumn<Song, String> artist = new TableColumn<>("Artist");
+		TableColumn<Song, String> time = new TableColumn<>("Time");
+
+		
+		title.setCellValueFactory(new PropertyValueFactory<Song, String>("title"));
+		artist.setCellValueFactory(new PropertyValueFactory<Song, String>("artist"));
+		time.setCellValueFactory(new PropertyValueFactory<Song, String>("runtimeAsString"));
+		
+		table.getColumns().addAll(title, artist, time);
+
+		addAllSongs();	
+		
+		table.setItems(songs);
+
+		title.setMinWidth(250);
+		artist.setMinWidth(250);
+		time.setMinWidth(100);
+
+		this.setLeft(table);
+	}
+
+	// Fix here
+	public void writeState() {
+		String fileName = "objects.ser";
+		
+		try {
+			FileOutputStream bytesToDisk = new FileOutputStream(fileName);
+			ObjectOutputStream outputFile = new ObjectOutputStream(bytesToDisk);
+			List<Song> toSave = new ArrayList<>(songs);
+			outputFile.writeObject(toSave);
+			outputFile.close();
+		} catch (IOException ioe) {
+			System.out.println("Writing/Saving failed.");
+		}
+	}
+
+	// Fix here
+	public void readState() throws Exception {
+		try {
+			FileInputStream rawBytes = new FileInputStream("objects.ser");
+			ObjectInputStream inputFile = new ObjectInputStream(rawBytes);
+			List<Song> saved = (ArrayList<Song>) inputFile.readObject();
+			songs = FXCollections.observableArrayList(saved);
+			
+		} catch (IOException e) {
+			System.out.println("Failed to read .ser saved data");
+		}
+	}
+
+	private static void addAllSongs() {
+		songs.add(new Song("Crank Dat", "Soulja Boy", 9));
+		songs.add(new Song("Determined Tumbao", "unknown", 20));
+		songs.add(new Song("Capture", "Game Freak", 5));
+		songs.add(new Song("Danse Macabre Violin", "Kevin MacLeod", 34));
+		songs.add(new Song("Longing In Their Heart", "Bonnie Raitt", 289));
+		songs.add(new Song("Loping Sting", "Kevin MacLeod", 5));
+		songs.add(new Song("Swing Cheese", "FreePlay Music", 15));
+		songs.add(new Song("The Curtain Rises", "Kevin MacLeod", 28));
+		songs.add(new Song("Untameable Fire", "unknown", 282));
+
+	}
+
+	// Let the data and table be available to the MainGUI
+	public ObservableList<Song> getList() {
+		return songs;
+	}
+
+	public TableView<Song> getTable() {
+		return table;
+	}
+}
+
+

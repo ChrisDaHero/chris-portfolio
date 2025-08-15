@@ -1,0 +1,84 @@
+/* Author: Chris Peña
+   This is the css page for the spreadsheet. Contains all the necessary positioning
+   for the spreadsheet.
+ */
+
+h1{
+    text-align: left;
+    font-family: Times New Roman, serif;
+}
+
+#columnID{
+    position: fixed;
+    width: 40%;
+    margin-left: 350px;
+}
+
+#Datatable{
+    position: fixed;
+    text-align: right;
+    border: 1px solid;
+    width: 40%;
+    margin-left: 270px;
+    margin-top: 20px;
+}
+
+.innerCells{
+    border:1px solid;
+}
+
+#rowID{
+    position: fixed;
+    margin-top: 25px;
+    margin-left: 250px;
+}
+
+#colSums{
+    position: fixed;
+    margin-top: 100px;
+    margin-left: 180px;
+
+}
+
+.columnnodes{
+    text-align: right;
+    width: 150px;
+}
+
+#rowSums{
+    position: fixed;
+    text-align: center;
+    margin-left: 850px;
+}
+
+#overallLabel{
+    position: fixed;
+    margin-top: 130px;
+    margin-left: 160px;
+}
+
+#totalSum{
+    position: fixed;
+    margin-top: 130px;
+    margin-left: 250px;
+}
+
+#selectedCellLabel{
+    position:fixed;
+    margin-top: 230px;
+    margin-left: 160px;
+}
+
+
+#selectedCell{
+    position: fixed;
+    margin-top: 230px;
+    margin-left: 250px;
+}
+
+.coolform{
+    position:fixed;
+    margin-top: 250px;
+    margin-left: 160px;
+
+}

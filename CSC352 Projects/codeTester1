@@ -1,0 +1,19 @@
+#!/bin/bash
+# File: codeTester
+# Author: Chris Peña
+# Will execute all of the necessary tests for a standard test file
+
+for coolFile in test*; do
+  ./count < "$coolFile" > myOut 2> myErr
+  echo $? >> myOut
+
+  ./exCount < "$coolFile" > exOut 2> exErr
+  echo $? >> exOut
+
+  echo "Test File $coolFile"
+  echo "stdout diffs:"
+  diff myOut exOut
+
+  echo "stderr diffs:"
+  diff myErr exErr
+done

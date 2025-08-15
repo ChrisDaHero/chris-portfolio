@@ -1,0 +1,4 @@
+/Users/chrispena/Documents/CSC453/cmake-build-debug/CMakeFiles/coolScanner.dir
+/Users/chrispena/Documents/CSC453/cmake-build-debug/CMakeFiles/coolParser.dir
+/Users/chrispena/Documents/CSC453/cmake-build-debug/CMakeFiles/edit_cache.dir
+/Users/chrispena/Documents/CSC453/cmake-build-debug/CMakeFiles/rebuild_cache.dir
